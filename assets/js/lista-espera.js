@@ -2,7 +2,7 @@
 // Requiere el SDK de EmailJS cargado antes que este fichero.
 
 const EMAILJS_PUBLIC_KEY = 'kIDl0p49M_JY1KF63';
-const EMAILJS_SERVICE = 'service_zevc9t8';
+const EMAILJS_SERVICE = 'service_w73aap7';
 const EMAILJS_TEMPLATE_LISTA = 'template_ge3yzyd';
 
 // Raíz de la web (sirve igual desde / que desde /blog/).
