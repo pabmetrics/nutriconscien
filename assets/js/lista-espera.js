@@ -45,8 +45,8 @@ function crearModalListaEspera() {
           <select id="wPlan">
             <option value="Aún no lo sé">Aún no lo sé</option>
             <option value="Plan 4 semanas">Plan 4 semanas (24 €, pago único)</option>
-            <option value="Coach">Coach (15 €/mes)</option>
-            <option value="Coach + Ana">Coach + Ana (32 €/mes)</option>
+            <option value="Esencial">Esencial (15 €/mes)</option>
+            <option value="Plus">Plus (32 €/mes)</option>
             <option value="Premium">Premium (69 €/mes)</option>
           </select>
         </div>
@@ -87,7 +87,7 @@ function mostrarFeedback(el, texto, ok) {
 
 // Con window.NUVIDA.listaEsperaEnApi (assets/js/config.js), la lista de espera se guarda en la API y Ana la ve
 // en el panel. Si está apagado (hoy, hasta aprobar los textos legales), se sigue enviando por EmailJS.
-const CLAVE_PLAN = { 'Plan 4 semanas': 'plan_4_semanas', 'Coach': 'coach', 'Coach + Ana': 'coach_ana', 'Premium': 'premium' };
+const CLAVE_PLAN = { 'Plan 4 semanas': 'plan_4_semanas', 'Esencial': 'coach', 'Plus': 'coach_ana', 'Premium': 'premium' };
 function enviarAlta(nombre, email, plan) {
   const api = window.NUVIDA?.listaEsperaEnApi ? window.NUVIDA.api : document.querySelector('meta[name="nuvida-api"]')?.content;
   if (!api) return emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE_LISTA, { nombre, email, plan });
