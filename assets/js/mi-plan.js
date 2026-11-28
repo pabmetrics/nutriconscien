@@ -67,7 +67,7 @@
     const p = yo.perfil;
     if (p.derivar) {
       return `<div class="tarjeta"><h2>Tu caso necesita una consulta</h2><p>${esc(p.mensaje_derivacion)}</p>
-        <p>Escríbenos a <a href="mailto:ana.dnutricion@gmail.com">ana.dnutricion@gmail.com</a> y te orientamos.</p>
+        <p>Escríbenos a <a href="mailto:hola@nuvida.es">hola@nuvida.es</a> y te orientamos.</p>
         <p class="aviso-legal">Si te has equivocado al responder, puedes corregirlo en «Mis datos».</p></div>`;
     }
     const o = p.objetivos;
