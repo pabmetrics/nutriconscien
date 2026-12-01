@@ -45,17 +45,15 @@ function calcular() {
     descObjetivo = 'Ingesta igual a tu gasto total. Mantiene tu peso actual estable.';
   } else {
     labelObjetivo = 'Calorías para ganar músculo';
-    descObjetivo = 'Un 20 % más que tu gasto diario, para acompañar el entrenamiento de fuerza.';
+    descObjetivo = 'Un 10 % más que tu gasto diario, para acompañar el entrenamiento de fuerza.';
   }
 
-  // Macros: reparto de Ana por comida (4 comidas: desayuno 25 %, comida 37,5 %, merienda 12,5 %, cena 25 %),
-  // cada una con su % de hidratos / proteínas / grasas.
-  const REPARTO = [[0.25, 50, 20, 30], [0.375, 50, 25, 25], [0.125, 60, 20, 20], [0.25, 30, 30, 40]];
-  let gHC = 0, gProt = 0, gGrasa = 0;
-  REPARTO.forEach(([parte, hc, pr, gr]) => {
-    const k = calObjetivo * parte;
-    gHC += k * hc / 100 / 4; gProt += k * pr / 100 / 4; gGrasa += k * gr / 100 / 9;
-  });
+  // Macros (como el plan): proteína por kilo (1 g/kg sedentaria … 1,6 g/kg muy activa; 2 g/kg para ganar),
+  // grasa con los % de Ana por comida (4 comidas: 25 / 37,5 / 12,5 / 25 % de las kcal) e hidratos hasta completar.
+  const gKg = objetivo === 'volumen' ? 2 : ({ 1.2: 1.0, 1.375: 1.2, 1.55: 1.4, 1.725: 1.6, 1.9: 1.6 }[actividad] || 1.2);
+  const gProt = peso * gKg;
+  const gGrasa = [[0.25, 30], [0.375, 25], [0.125, 20], [0.25, 40]].reduce((s, [parte, gr]) => s + calObjetivo * parte * gr / 100 / 9, 0);
+  const gHC = Math.max(calObjetivo - gProt * 4 - gGrasa * 9, 0) / 4;
   const proteinas = Math.round(gProt);
   const carbohidratos = Math.round(gHC);
   const grasas = Math.round(gGrasa);

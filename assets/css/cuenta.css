@@ -62,6 +62,9 @@ fieldset.campo { border: 0; padding: 0; }
 .comida__toma { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-muted); }
 .comida__receta { font-weight: 600; margin: 2px 0; color: var(--color-black); }
 .comida__detalle { font-size: .88rem; color: var(--color-text-muted); }
+.comida__ingredientes { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; color: var(--color-text); }
+.comida__ingredientes li { margin: 2px 0; }
+.compra__seccion { margin: 14px 0 4px; font-size: .95rem; color: var(--color-primary, #3d5a40); }
 .comida details { margin-top: 6px; font-size: .9rem; }
 .comida details ol, .comida details ul { padding-left: 20px; margin: 6px 0; }
 

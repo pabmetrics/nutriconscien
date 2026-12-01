@@ -216,8 +216,9 @@
         $('#diaMenu').innerHTML = items.map(i => `<div class="comida">
           <div class="comida__toma">${TOMAS[i.toma]}</div>
           <div class="comida__receta">${esc(i.receta.nombre)}</div>
-          <div class="comida__detalle">${num(i.raciones, 2)} ${Number(i.raciones) === 1 ? 'ración' : 'raciones'} · ${num(i.kcal)} kcal</div>
-          <details data-slug="${esc(i.receta.slug)}" data-raciones="${i.raciones}"><summary>Ver receta</summary><p>Cargando…</p></details></div>`).join('')
+          <div class="comida__detalle">${num(i.kcal)} kcal</div>
+          ${i.ingredientes ? `<ul class="comida__ingredientes">${i.ingredientes.map(x => `<li>${esc(x.nombre)}: ${esc(x.cantidad)}</li>`).join('')}</ul>` : ''}
+          <details data-slug="${esc(i.receta.slug)}"><summary>Cómo se prepara</summary><p>Cargando…</p></details></div>`).join('')
           + `<p class="aviso-legal">Total del día: ${num(items.reduce((s, i) => s + i.kcal, 0))} kcal</p>`;
       };
       const hoy = (new Date().getDay() + 6) % 7;
@@ -228,15 +229,20 @@
         if (d.tagName !== 'DETAILS' || !d.open || d.dataset.cargada) return;
         d.dataset.cargada = '1';
         pedir(`/publico/recetas/${encodeURIComponent(d.dataset.slug)}`).then(r => {
-          const factor = Number(d.dataset.raciones) / (r.raciones || 1);
-          d.innerHTML = `<summary>Ver receta</summary>
-            <ul>${r.ingredientes.map(x => `<li>${esc(x.nombre)}: ${num(x.gramos * factor)} g</li>`).join('')}</ul>
+          d.innerHTML = `<summary>Cómo se prepara</summary>
             <ol>${r.pasos.map(p => `<li>${esc(p.texto)}</li>`).join('')}</ol>`;
-        }).catch(() => { d.innerHTML = '<summary>Ver receta</summary><p>No se ha podido cargar.</p>'; });
+        }).catch(() => { d.innerHTML = '<summary>Cómo se prepara</summary><p>No se ha podido cargar.</p>'; });
       }, true);
       $('#compra').addEventListener('click', e => accion(async () => {
         const filas = await pedir(`/yo/menus/${menu.id}/compra`);
-        $('#compraZona').innerHTML = `<h3>Lista de la compra</h3><ul class="compra">${filas.map(f => `<li><span>${esc(f.ingrediente)}${(f.avisos || []).map(a => `<small class="compra__aviso">⚠ ${esc(a)}</small>`).join('')}</span><span>${num(f.gramos)} g</span></li>`).join('')}</ul>`;
+        const secciones = [];
+        filas.forEach(f => {
+          const s = f.seccion || 'Otros';
+          if (!secciones.length || secciones[secciones.length - 1].nombre !== s) secciones.push({ nombre: s, filas: [] });
+          secciones[secciones.length - 1].filas.push(f);
+        });
+        $('#compraZona').innerHTML = `<h3>Lista de la compra</h3><p class="aviso-legal">Para toda la semana. No incluye aceite, sal, especias ni caldos.</p>`
+          + secciones.map(s => `<h4 class="compra__seccion">${esc(s.nombre)}</h4><ul class="compra">${s.filas.map(f => `<li><span>${esc(f.ingrediente)}${(f.avisos || []).map(a => `<small class="compra__aviso">⚠ ${esc(a)}</small>`).join('')}</span><span>${esc(f.cantidad || `${num(f.gramos)} g`)}</span></li>`).join('')}</ul>`).join('');
       }, e.currentTarget));
       $('#pdf').addEventListener('click', e => accion(async () => {
         descargar(await pedir(`/yo/menus/${menu.id}/pdf`, { respuesta: 'blob' }), `menu-nuvida-${menu.semana_inicio}.pdf`);
