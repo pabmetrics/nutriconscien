@@ -21,11 +21,11 @@ function calcular() {
   errorEl.textContent = '';
 
   // Mismas reglas que el plan (nuvida-app/api/app/servicios/nutricion.py), que son las de Ana:
-  // Mifflin-St Jeor, −10 % para perder, +20 % para ganar, y nunca por debajo del basal ni de 1200/1500 kcal.
+  // Mifflin-St Jeor, −10 % para perder, +10 % para ganar, y nunca por debajo del basal ni de 1200/1500 kcal.
   const tmb = 10 * peso + 6.25 * altura - 5 * edad + (sexo === 'mujer' ? -161 : 5);
   const tdee = tmb * actividad;
   const minimo = Math.max(tmb, sexo === 'mujer' ? 1200 : 1500);
-  const factor = { deficit: 0.9, mantenimiento: 1, volumen: 1.2 }[objetivo];
+  const factor = { deficit: 0.9, mantenimiento: 1, volumen: 1.1 }[objetivo];
   let calObjetivo = tdee * factor;
   let labelObjetivo, descObjetivo, avisoObjetivo = '';
   if (calObjetivo < minimo) {
