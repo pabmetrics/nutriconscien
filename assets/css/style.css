@@ -871,10 +871,17 @@ ul { list-style: none; }
 @media (max-width: 640px) {
   .nav, .header__cta { display: none; }
   .hamburger { display: flex; }
+  /* La cabecera tiene backdrop-filter, que hace que «fixed» se mida respecto a ella y no a la pantalla:
+     por eso el menú se coloca justo debajo de la cabecera y ocupa el resto de la pantalla. */
   .nav.nav--open {
     display: flex;
-    position: fixed;
-    inset: 72px 0 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - 100%);
+    height: calc(100dvh - 84px);
+    overflow-y: auto;
     background: var(--color-bg);
     padding: 32px 24px;
     z-index: 99;
