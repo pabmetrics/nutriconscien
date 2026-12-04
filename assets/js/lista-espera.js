@@ -1,16 +1,10 @@
 // Lista de espera (modal) + utilidades de formularios, comunes a todas las páginas.
-// Requiere el SDK de EmailJS cargado antes que este fichero.
-
-const EMAILJS_PUBLIC_KEY = 'kIDl0p49M_JY1KF63';
-const EMAILJS_SERVICE = 'service_w73aap7';
-const EMAILJS_TEMPLATE_LISTA = 'template_ge3yzyd';
+// La lista de espera se guarda en la API de Nuvida (Ana la ve en el panel). Antes iba por EmailJS (EE. UU.).
 
 // Raíz de la web (sirve igual desde / que desde /blog/).
 const RAIZ_WEB = new URL('../../', document.currentScript.src).href;
 const URL_PRIVACIDAD = RAIZ_WEB + 'legal.html#privacidad';
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-if (window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
 
 function casillaPrivacidad(id) {
   return `
@@ -85,12 +79,9 @@ function mostrarFeedback(el, texto, ok) {
   el.textContent = texto;
 }
 
-// Con window.NUVIDA.listaEsperaEnApi (assets/js/config.js), la lista de espera se guarda en la API y Ana la ve
-// en el panel. Si está apagado (hoy, hasta aprobar los textos legales), se sigue enviando por EmailJS.
 const CLAVE_PLAN = { 'Plan 4 semanas': 'plan_4_semanas', 'Esencial': 'coach', 'Plus': 'coach_ana', 'Premium': 'premium' };
 function enviarAlta(nombre, email, plan) {
-  const api = window.NUVIDA?.listaEsperaEnApi ? window.NUVIDA.api : document.querySelector('meta[name="nuvida-api"]')?.content;
-  if (!api) return emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE_LISTA, { nombre, email, plan });
+  const api = document.querySelector('meta[name="nuvida-api"]')?.content || window.NUVIDA?.api;
   return fetch(`${api}/publico/lista-espera`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ nombre, email, plan: CLAVE_PLAN[plan] || 'indeciso', acepto_privacidad: true }),
